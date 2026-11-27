@@ -14,9 +14,40 @@
   --breakpoint-xl: 1280px;
 }
 
+/* Modern / Minimal Hair Salon Palette (refined for less glare + better hierarchy) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core neutrals */
+  --color-white: #ffffff;
+  --color-charcoal: #1f1f1f;
+
+  /* Softer UI neutrals */
+  --color-ivory: #faf9f7; /* page background */
+  --color-surface: #ffffff; /* cards/panels */
+  --color-surface-muted: #f3f1ee; /* inputs/soft blocks */
+
+  /* Text */
+  --color-muted: #5e5e5e; /* stronger muted text than before */
+
+  /* Borders (warmer + darker than #e5e5e5) */
+  --color-border: #d8d2c9;
+
+  /* Accent */
+  --color-accent: #b8a38a;
+
+  /* App tokens */
+  --background: var(--color-ivory);
+  --foreground: var(--color-charcoal);
+
+  --muted: var(--color-muted);
+  --border: var(--color-border);
+
+  --surface: var(--color-surface);
+  --surface-muted: var(--color-surface-muted);
+
+  --button-bg: var(--color-charcoal);
+  --button-fg: var(--color-white);
+  --button-accent-bg: var(--color-accent);
+  --button-accent-fg: var(--color-white);
 }
 
 /* keep if you're using geist variables elsewhere */
@@ -25,19 +56,31 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--color-accent);
+
+  /* optional extra tokens you can use in classes via arbitrary values */
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Base */
+html,
+body {
+  height: 100%;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 /* keep this for custom utilities */
@@ -57,3 +100,5 @@ body {
     font-family: "Corinthia", cursive;
   }
 }
+
+/* Font suggestion (do not add here): DM Sans (body) + Playfair Display (headings) */

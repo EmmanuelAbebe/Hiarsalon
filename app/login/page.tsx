@@ -3,6 +3,7 @@
 
 import { useState, FormEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { FaExclamationTriangle } from "react-icons/fa";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -19,16 +20,16 @@ export default function LoginPage() {
     setError(null);
     setLoading(true);
 
-    const res = await fetch("/api/login", {
+    const res = await fetch("/api/auth/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ email: email.trim().toLowerCase(), password }),
     });
 
     setLoading(false);
 
     if (res.ok) {
-      router.push(from);
+      router.replace(from);
       return;
     }
 
@@ -36,14 +37,15 @@ export default function LoginPage() {
     setError(data.error ?? "Login failed");
   }
 
+
   return (
     <form
       onSubmit={handleSubmit}
-      className="w-full max-w-sm space-y-4 rounded border bg-white p-6"
+      className="w-full max-w-sm space-y-4 p-6"
     >
-      <h1 className="text-xl font-semibold">Login</h1>
+      <h1 className="text-4xl text-center font-semibold ">Login</h1>
 
-      {error && <p className="text-sm text-red-600">{error}</p>}
+
 
       <div className="space-y-1">
         <label className="block text-sm font-medium" htmlFor="email">
@@ -82,6 +84,12 @@ export default function LoginPage() {
       >
         {loading ? "Logging in..." : "Login"}
       </button>
+
+    <div className="flex my-5">
+      {error && <p className="text-sm inline-flex text-white items-center font-semibold gap-3 p-2 rounded mx-auto bg-red-500">
+        <FaExclamationTriangle className=""/>
+        {error}!</p>}
+    </div>
     </form>
   );
 }

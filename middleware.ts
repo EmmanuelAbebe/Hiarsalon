@@ -1,15 +1,16 @@
-// middleware.ts
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
+  // Only guard dashboard pages
   if (!pathname.startsWith("/dashboard")) {
     return NextResponse.next();
   }
 
-  const token = req.cookies.get("auth_token")?.value;
+  // Must match your actual cookie name
+  const token = req.cookies.get("session")?.value;
 
   if (!token) {
     const loginUrl = new URL("/login", req.url);

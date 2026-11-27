@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  findServiceByIds,
-  formatMoney,
-  Service,
-  ServiceStatus,
-} from "@/app/lib/servicesData";
+import { formatMoney } from "@/app/lib/servicesData";
 import Button from "@/common/Button";
 import React, { useEffect, useMemo, useState } from "react";
 
@@ -96,7 +91,7 @@ export default function ServiceDetails({
         label: "Level Pricing",
         data: detail.levelPricing?.length ? (
           <ul className="list-disc pl-5">
-            {detail.levelPricing.map((lp) => (
+            {detail.levelPricing.map((lp: any) => (
               <li key={lp.level}>
                 {lp.level}: {formatMoney(lp.price)}
               </li>
@@ -110,7 +105,7 @@ export default function ServiceDetails({
         label: "Add-ons",
         data: detail.addOns?.length ? (
           <ul className="list-disc pl-5">
-            {detail.addOns.map((a) => (
+            {detail.addOns.map((a: any) => (
               <li key={a.name}>
                 {a.name} ({formatMoney(a.price)}
                 {a.duration ? `, ${a.duration} min` : ""})

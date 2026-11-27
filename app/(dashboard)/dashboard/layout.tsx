@@ -1,20 +1,19 @@
 // app/(dashboard)/layout.tsx
-import Image from "next/image";
 import type { ReactNode } from "react";
-
 import Link from "next/link";
+import { redirect } from "next/navigation";
+
 import DashboardClientProviders from "../DashboardClientProviders";
+import { requireUser } from "@/app/lib/auth";
+
 import { BsFillPeopleFill } from "react-icons/bs";
 import { FaCalendar } from "react-icons/fa";
-import { GiOfficeChair } from "react-icons/gi";
 import { IoMdSettings } from "react-icons/io";
 import { LuLogOut } from "react-icons/lu";
-import {
-  MdDashboard,
-  MdHomeRepairService,
-  MdOutlinePayment,
-} from "react-icons/md";
+import { MdDashboard, MdHomeRepairService, MdOutlinePayment } from "react-icons/md";
+
 import Button from "@/common/Button";
+import Logo from "@/common/Logo";
 
 function DashboardMenuItem({
   label,
@@ -38,53 +37,34 @@ function DashboardMenuItem({
   );
 }
 
-export default function DashboardGroupLayout({
+export default async function DashboardGroupLayout({
   children,
 }: {
   children: ReactNode;
 }) {
+  const user = await requireUser("STAFF"); // change to "ADMIN" if dashboard is admin-only
+  if (!user) redirect("/login?from=/dashboard");
+
   return (
     <div className="flex h-screen">
       <aside className="w-50 p-3 shrink-0">
-        <Link
-          href="/"
-          className="my-auto flex flex-row justify-center border border-r-8"
-        >
-          <Image src="/logo.jpg" width={60} height={60} className="" alt="" />
-        </Link>
+        {/* <Link href="/" className="my-auto flex flex-row justify-center border border-r-8">
+          <Image src="/logo.jpg" width={60} height={60} alt="Logo" />
+        </Link> */}
+
+      <div className="my-auto flex flex-row justify-center border border-r-8">
+        <Logo/>
+      </div>
 
         <nav className="py-4 mt-4">
           <ul className="flex flex-col p-2">
-            <DashboardMenuItem
-              label="Dashboard"
-              href="/"
-              icon={<MdDashboard />}
-            />
-            <DashboardMenuItem
-              label="Calander"
-              href="/calander"
-              icon={<FaCalendar />}
-            />
-            <DashboardMenuItem
-              label="Clients"
-              href="/clients"
-              icon={<BsFillPeopleFill />}
-            />
-            <DashboardMenuItem
-              label="Services"
-              href="/serivces"
-              icon={<MdHomeRepairService />}
-            />
-            <DashboardMenuItem
-              label="payments"
-              href="/payments"
-              icon={<MdOutlinePayment />}
-            />
-            <DashboardMenuItem
-              label="Settings"
-              href="/settings"
-              icon={<IoMdSettings />}
-            />
+            <DashboardMenuItem label="Dashboard" href="/" icon={<MdDashboard />} />
+            <DashboardMenuItem label="Calendar" href="/calander" icon={<FaCalendar />} />
+            <DashboardMenuItem label="Clients" href="/clients" icon={<BsFillPeopleFill />} />
+            <DashboardMenuItem label="Services" href="/services" icon={<MdHomeRepairService />} />
+            <DashboardMenuItem label="Payments" href="/payments" icon={<MdOutlinePayment />} />
+            <DashboardMenuItem label="Settings" href="/settings" icon={<IoMdSettings />} />
+
             <Button
               label={
                 <>
@@ -97,6 +77,7 @@ export default function DashboardGroupLayout({
           </ul>
         </nav>
       </aside>
+
       <main className="min-h-0 overflow-y-auto flex-1">
         <div className="container mx-auto px-4">
           <DashboardClientProviders>{children}</DashboardClientProviders>
