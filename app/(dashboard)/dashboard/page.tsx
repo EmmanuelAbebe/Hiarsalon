@@ -113,7 +113,7 @@ export default function Page() {
 
       <div className="mb-6">
         <h1 className="mb-2 text-2xl text-heading font-bold">
-          Today's Revenue
+          Today&apos;s Revenue
         </h1>
         <RevenuePanel data={MOCK} />
       </div>

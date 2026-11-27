@@ -2,13 +2,14 @@ import { prisma } from "@/app/lib/prisma";
 import { requireUser } from "@/app/lib/auth";
 import { json, unauthorized, forbidden, notFound, badRequest } from "@/app/lib/http";
 
-export async function GET(_: Request, ctx: { params: { id: string } }) {
+export async function GET(_: Request, ctx: { params: Promise<{ id: string }> }) {
+  const { id } = await ctx.params;
   const user = await requireUser("ADMIN");
   if (!user) return unauthorized();
   if (user.role !== "ADMIN") return forbidden();
 
   const appt = await prisma.appointment.findUnique({
-    where: { id: ctx.params.id },
+    where: { id: id },
     include: {
       customer: true,
       staff: true,
@@ -20,7 +21,8 @@ export async function GET(_: Request, ctx: { params: { id: string } }) {
   return json({ appointment: appt });
 }
 
-export async function PATCH(req: Request, ctx: { params: { id: string } }) {
+export async function PATCH(req: Request, ctx: { params: Promise<{ id: string }> }) {
+  const { id } = await ctx.params;
   const user = await requireUser("ADMIN");
   if (!user) return unauthorized();
   if (user.role !== "ADMIN") return forbidden();
@@ -29,7 +31,7 @@ export async function PATCH(req: Request, ctx: { params: { id: string } }) {
   if (!body) return badRequest("Invalid JSON");
 
   const updated = await prisma.appointment.update({
-    where: { id: ctx.params.id },
+    where: { id: id },
     data: {
       status: body.status ?? undefined,
       notes: body.notes ?? undefined,

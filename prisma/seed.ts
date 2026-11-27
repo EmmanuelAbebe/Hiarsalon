@@ -1,5 +1,5 @@
 import "dotenv/config";
-import { PrismaClient } from "@prisma/client";
+import { Prisma, PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import bcrypt from "bcryptjs";
 
@@ -11,45 +11,29 @@ const prisma = new PrismaClient({ adapter });
 
 async function main() {
   for (const s of SERVICES) {
+    const data = {
+      name: s.name,
+      categoryId: s.categoryId,
+      description: s.description ?? null,
+      prepNotes: s.prepNotes ?? null,
+      hairLength: s.hairLength ?? null,
+      tags: s.tags ?? [],
+      durationM: s.duration,
+      priceFromCents: s.priceFrom ?? null,
+      priceToCents: s.priceTo ?? null,
+      requiresConsult: s.requiresConsult ?? false,
+      // Nullable JSON columns take Prisma.JsonNull, not a bare null.
+      addOns: s.addOns ?? Prisma.JsonNull,
+      levelPricing: s.levelPricing ?? Prisma.JsonNull,
+      imageSrc: s.imageSrc ?? null,
+      imageAlt: s.imageAlt ?? null,
+      sortOrder: s.sortOrder ?? 0,
+      active: s.active ?? true,
+    };
     await prisma.service.upsert({
       where: { id: s.id },
-      update: {
-        name: s.name,
-        categoryId: s.categoryId,
-        description: s.description ?? null,
-        prepNotes: s.prepNotes ?? null,
-        hairLength: s.hairLength ?? null,
-        tags: s.tags ?? [],
-        durationM: s.duration,
-        priceFromCents: s.priceFrom ?? null,
-        priceToCents: s.priceTo ?? null,
-        requiresConsult: s.requiresConsult ?? false,
-        addOns: s.addOns ?? null,
-        levelPricing: s.levelPricing ?? null,
-        imageSrc: s.imageSrc ?? null,
-        imageAlt: s.imageAlt ?? null,
-        sortOrder: s.sortOrder ?? 0,
-        active: s.active ?? true,
-      },
-      create: {
-        id: s.id,
-        name: s.name,
-        categoryId: s.categoryId,
-        description: s.description ?? null,
-        prepNotes: s.prepNotes ?? null,
-        hairLength: s.hairLength ?? null,
-        tags: s.tags ?? [],
-        durationM: s.duration,
-        priceFromCents: s.priceFrom ?? null,
-        priceToCents: s.priceTo ?? null,
-        requiresConsult: s.requiresConsult ?? false,
-        addOns: s.addOns ?? null,
-        levelPricing: s.levelPricing ?? null,
-        imageSrc: s.imageSrc ?? null,
-        imageAlt: s.imageAlt ?? null,
-        sortOrder: s.sortOrder ?? 0,
-        active: s.active ?? true,
-      },
+      update: data,
+      create: { id: s.id, ...data },
     });
   }
 

@@ -7,6 +7,7 @@ import React, { useMemo, useState } from "react";
 import { IoMdAdd } from "react-icons/io";
 import { MdHomeRepairService } from "react-icons/md";
 import {
+  CATEGORIES,
   CategorySection,
   buildSections,
   ServiceRow,
@@ -54,7 +55,7 @@ export default function ServicesPage() {
 
   const [query, setQuery] = useState("");
   const [sections, setSections] = useState<CategorySection[]>(() =>
-    buildSections(SERVICES)
+    buildSections(CATEGORIES, SERVICES)
   );
 
   const staffNameById = useMemo(() => {
@@ -95,8 +96,8 @@ export default function ServicesPage() {
               ? "any"
               : svc.staffIds.map((id) => staffNameById.get(id) ?? "").join(" ");
           return (
-            svc.service.toLowerCase().includes(q) ||
-            sec.serviceCatagory.toLowerCase().includes(q) ||
+            svc.name.toLowerCase().includes(q) ||
+            sec.label.toLowerCase().includes(q) ||
             staffNames.toLowerCase().includes(q) ||
             (svc.description ?? "").toLowerCase().includes(q)
           );
@@ -167,7 +168,7 @@ export default function ServicesPage() {
             <div className="flex items-center justify-between px-4 py-3 bg-gray-50 border-b border-gray-200">
               <div className="flex items-center gap-2">
                 <h2 className="text-base font-semibold text-gray-900">
-                  {sec.serviceCatagory}
+                  {sec.label}
                 </h2>
                 <span className="text-xs text-gray-500">
                   ({sec.services.length})
@@ -205,7 +206,7 @@ export default function ServicesPage() {
                     <div className="grid grid-cols-12 gap-3 items-center">
                       <div className="col-span-6 min-w-0">
                         <p className="font-medium text-slate-900 truncate">
-                          {svc.service}
+                          {svc.name}
                         </p>
                       </div>
 

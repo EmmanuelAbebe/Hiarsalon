@@ -1,6 +1,5 @@
 "use client";
 
-import { DEFULT_APPOINTMENT_FORMDATA } from "@/app/lib/appointmentData";
 import { DEFAULT_SERVICE_FORM_DATA } from "@/app/lib/servicesData";
 import Button from "@/common/Button";
 import React, { useState } from "react";
@@ -14,7 +13,7 @@ function FormInputField({
   label: string;
   placeholder: string;
   value: string;
-  setForm(): (e: any) => void;
+  setForm: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }) {
   return (
     <div>
@@ -29,7 +28,9 @@ function FormInputField({
   );
 }
 
-export default function openServiceCreate({
+// Named like a component (capitalised) so React treats it as one; the old
+// lowercase name made useState a Rules of Hooks violation.
+export default function CreateService({
   onClose,
 }: {
   onClose: () => void;

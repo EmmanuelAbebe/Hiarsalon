@@ -10,7 +10,6 @@ import {
   Tooltip,
   PieChart,
   Pie,
-  Cell,
 } from "recharts";
 import type { DayMetrics } from "./RevenuePanel";
 
@@ -36,7 +35,7 @@ export default function RevenueCharts({
           <BarChart data={data.revenueByHour}>
             <XAxis dataKey="hour" />
             <YAxis />
-            <Tooltip formatter={(v: any) => money(Number(v))} />
+            <Tooltip formatter={(v: unknown) => money(Number(v))} />
             <Bar dataKey="net" />
             <Bar dataKey="tips" />
           </BarChart>
@@ -50,7 +49,7 @@ export default function RevenueCharts({
     <div style={{ width: "100%", height: 260 }}>
       <ResponsiveContainer>
         <PieChart>
-          <Tooltip formatter={(v: any) => money(Number(v))} />
+          <Tooltip formatter={(v: unknown) => money(Number(v))} />
           <Pie
             data={data.revenueByCategory}
             dataKey="value"

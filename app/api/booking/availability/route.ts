@@ -37,7 +37,7 @@ export async function GET(req: Request) {
     orderBy: { name: "asc" },
   });
 
-  const staffIds = staff.map((s: { id: any; }) => s.id);
+  const staffIds = staff.map((s) => s.id);
   if (staffIds.length === 0) return json({ date, staff: [], slotsByStaff: {} });
 
   const [hours, breaks, appts] = await Promise.all([
@@ -54,7 +54,7 @@ export async function GET(req: Request) {
         staffId: { in: staffIds },
         startAt: { lt: end },
         endAt: { gt: start },
-        status: { notIn: ["CANCELLED", "NO_SHOW"] as any },
+        status: { notIn: ["CANCELLED", "NO_SHOW"] },
       },
       select: { staffId: true, startAt: true, endAt: true },
     }),

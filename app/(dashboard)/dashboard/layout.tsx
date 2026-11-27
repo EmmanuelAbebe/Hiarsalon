@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 
 import DashboardClientProviders from "../DashboardClientProviders";
 import { requireUser } from "@/app/lib/auth";
+import { LogoutButton } from "@/common/LogoutButton";
 
 import { BsFillPeopleFill } from "react-icons/bs";
 import { FaCalendar } from "react-icons/fa";
@@ -12,7 +13,6 @@ import { IoMdSettings } from "react-icons/io";
 import { LuLogOut } from "react-icons/lu";
 import { MdDashboard, MdHomeRepairService, MdOutlinePayment } from "react-icons/md";
 
-import Button from "@/common/Button";
 import Logo from "@/common/Logo";
 
 function DashboardMenuItem({
@@ -65,15 +65,10 @@ export default async function DashboardGroupLayout({
             <DashboardMenuItem label="Payments" href="/payments" icon={<MdOutlinePayment />} />
             <DashboardMenuItem label="Settings" href="/settings" icon={<IoMdSettings />} />
 
-            <Button
-              label={
-                <>
-                  <LuLogOut />
-                  <p>Logout</p>
-                </>
-              }
-              className="text-white bg-blue-500 font-bold text-sm p-2 rounded-md w-full mt-4 hover:bg-blue-400 flex items-center gap-2"
-            />
+            <LogoutButton className="text-white bg-blue-500 font-bold text-sm p-2 rounded-md w-full mt-4 hover:bg-blue-400 flex items-center gap-2">
+              <LuLogOut />
+              <p>Logout</p>
+            </LogoutButton>
           </ul>
         </nav>
       </aside>

@@ -2,7 +2,7 @@
 "use client";
 
 import React from "react";
-import { FaFilter, FaSearch } from "react-icons/fa";
+import { FaFilter } from "react-icons/fa";
 import { IoMdArrowDropdown } from "react-icons/io";
 import { IoClose, IoSearch } from "react-icons/io5";
 

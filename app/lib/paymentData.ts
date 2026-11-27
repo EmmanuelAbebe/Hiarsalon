@@ -1,4 +1,26 @@
-export const mockPayments: any[] = [
+export type PaymentStatus = "COMPLETED" | "PENDING" | "FAILED" | "REFUNDED";
+export type PaymentMethod = "CARD" | "CASH" | "WALLET" | "BANK_TRANSFER";
+
+export type MockPayment = {
+  id: string;
+  createdAt: string; // ISO timestamp
+  clientName: string;
+  amountCents: number;
+  tipCents: number;
+  method: PaymentMethod;
+  status: PaymentStatus;
+  squarePaymentUrl: string;
+  items: { id: string; name: string; qty: number; unitAmountCents: number }[];
+  refunds: {
+    id: string;
+    createdAt: string;
+    amountCents: number;
+    reason: string;
+    status: PaymentStatus;
+  }[];
+};
+
+export const mockPayments: MockPayment[] = [
   {
     id: "pay_001",
     createdAt: "2025-12-10T09:15:00.000Z",

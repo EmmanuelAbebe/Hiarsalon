@@ -1,11 +1,11 @@
 // app/login/page.tsx
 "use client";
 
-import { useState, FormEvent } from "react";
+import { Suspense, useState, FormEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FaExclamationTriangle } from "react-icons/fa";
 
-export default function LoginPage() {
+function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const from = searchParams.get("from") || "/dashboard";
@@ -91,5 +91,14 @@ export default function LoginPage() {
         {error}!</p>}
     </div>
     </form>
+  );
+}
+
+// useSearchParams() needs a Suspense boundary for the page to prerender.
+export default function LoginPage() {
+  return (
+    <Suspense>
+      <LoginForm />
+    </Suspense>
   );
 }

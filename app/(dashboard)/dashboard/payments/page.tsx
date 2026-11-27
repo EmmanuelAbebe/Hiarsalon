@@ -2,7 +2,6 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import { MdOutlinePayment } from "react-icons/md";
 import SearchInput from "@/common/SearchInput";
 import { NativeDateRangePicker } from "@/common/DateRangePicker";

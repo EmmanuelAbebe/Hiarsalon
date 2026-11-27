@@ -28,9 +28,9 @@ export async function POST(req: Request) {
   });
   if (services.length !== serviceIds.length) return badRequest("One or more services invalid/inactive");
 
-  const totalDurationM = services.reduce((acc: any, s: { durationM: any; }) => acc + s.durationM, 0);
+  const totalDurationM = services.reduce((acc, s) => acc + s.durationM, 0);
   const totalPriceCents =
-    services.reduce((acc: any, s: { priceFromCents: any; }) => acc + (s.priceFromCents ?? 0), 0) || null;
+    services.reduce((acc, s) => acc + (s.priceFromCents ?? 0), 0) || null;
 
   // collision check (basic)
   const collision = await prisma.appointment.findFirst({
@@ -38,13 +38,13 @@ export async function POST(req: Request) {
       staffId,
       startAt: { lt: endAt },
       endAt: { gt: startAt },
-      status: { notIn: ["CANCELLED", "NO_SHOW"] as any },
+      status: { notIn: ["CANCELLED", "NO_SHOW"] },
     },
     select: { id: true },
   });
   if (collision) return badRequest("Time slot unavailable");
 
-  const result = await prisma.$transaction(async (tx: { customer: { create: (arg0: { data: { name: any; email: any; phone: any; }; select: { id: boolean; }; }) => any; }; appointment: { create: (arg0: { data: { staffId: any; customerId: any; startAt: Date; endAt: Date; totalDurationM: any; totalPriceCents: any; notes: any; status: any; services: { create: any; }; }; select: { id: boolean; }; }) => any; }; }) => {
+  const result = await prisma.$transaction(async (tx) => {
     const customer = await tx.customer.create({
       data: { name: customerName, email: customerEmail, phone: customerPhone },
       select: { id: true },
@@ -59,9 +59,9 @@ export async function POST(req: Request) {
         totalDurationM,
         totalPriceCents,
         notes,
-        status: "CONFIRMED" as any,
+        status: "CONFIRMED",
         services: {
-          create: services.map((s: { id: any; name: any; durationM: any; priceFromCents: any; priceToCents: any; }) => ({
+          create: services.map((s) => ({
             serviceId: s.id,
             serviceNameSnapshot: s.name,
             durationMSnapshot: s.durationM,

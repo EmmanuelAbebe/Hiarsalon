@@ -28,7 +28,7 @@ export default function Home() {
           <div className="w-full md:w-1/2">
             {/* Brand name */}
             <p className="font-corinthia text-6xl md:text-8xl leading-none text-foreground">
-              Marta's <span className="text-accent tracking-wide">Salon</span>
+              Marta&apos;s <span className="text-accent tracking-wide">Salon</span>
             </p>
 
             {/* Tagline */}

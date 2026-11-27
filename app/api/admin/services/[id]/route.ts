@@ -2,17 +2,19 @@ import { prisma } from "@/app/lib/prisma";
 import { requireUser } from "@/app/lib/auth";
 import { json, unauthorized, forbidden, badRequest, notFound } from "@/app/lib/http";
 
-export async function GET(_: Request, ctx: { params: { id: string } }) {
+export async function GET(_: Request, ctx: { params: Promise<{ id: string }> }) {
+  const { id } = await ctx.params;
   const user = await requireUser("ADMIN");
   if (!user) return unauthorized();
   if (user.role !== "ADMIN") return forbidden();
 
-  const service = await prisma.service.findUnique({ where: { id: ctx.params.id } });
+  const service = await prisma.service.findUnique({ where: { id: id } });
   if (!service) return notFound("Service not found");
   return json({ service });
 }
 
-export async function PATCH(req: Request, ctx: { params: { id: string } }) {
+export async function PATCH(req: Request, ctx: { params: Promise<{ id: string }> }) {
+  const { id } = await ctx.params;
   const user = await requireUser("ADMIN");
   if (!user) return unauthorized();
   if (user.role !== "ADMIN") return forbidden();
@@ -21,7 +23,7 @@ export async function PATCH(req: Request, ctx: { params: { id: string } }) {
   if (!body) return badRequest("Invalid JSON");
 
   const updated = await prisma.service.update({
-    where: { id: ctx.params.id },
+    where: { id: id },
     data: {
       name: body.name ?? undefined,
       categoryId: body.categoryId ?? undefined,
@@ -45,11 +47,12 @@ export async function PATCH(req: Request, ctx: { params: { id: string } }) {
   return json({ service: updated });
 }
 
-export async function DELETE(_: Request, ctx: { params: { id: string } }) {
+export async function DELETE(_: Request, ctx: { params: Promise<{ id: string }> }) {
+  const { id } = await ctx.params;
   const user = await requireUser("ADMIN");
   if (!user) return unauthorized();
   if (user.role !== "ADMIN") return forbidden();
 
-  await prisma.service.delete({ where: { id: ctx.params.id } });
+  await prisma.service.delete({ where: { id: id } });
   return json({ ok: true });
 }

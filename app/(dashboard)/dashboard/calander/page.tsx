@@ -2,10 +2,9 @@
 
 import Button from "@/common/Button";
 import SearchInput from "@/common/SearchInput";
-import React, { useMemo, useState } from "react";
+import React, { useMemo } from "react";
 import { FaCalendar, FaFilter } from "react-icons/fa";
-import { IoIosArrowForward, IoMdAdd } from "react-icons/io";
-import { IoSearchOutline } from "react-icons/io5";
+import { IoMdAdd } from "react-icons/io";
 
 type Status = "scheduled" | "checked-in" | "complete" | "no-show";
 

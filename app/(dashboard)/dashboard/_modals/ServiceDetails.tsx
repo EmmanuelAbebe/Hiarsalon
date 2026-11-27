@@ -1,8 +1,17 @@
 "use client";
 
-import { formatMoney } from "@/app/lib/servicesData";
+import {
+  findService,
+  formatMoney,
+  type AddOn,
+  type CategoryId,
+  type LevelPrice,
+  type ServiceCore,
+} from "@/app/lib/servicesData";
 import Button from "@/common/Button";
 import React, { useEffect, useMemo, useState } from "react";
+
+type ServiceStatus = "active" | "inactive";
 
 export default function ServiceDetails({
   catagoryid,
@@ -20,7 +29,7 @@ export default function ServiceDetails({
 }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [detail, setDetail] = useState<Service | null>(null);
+  const [detail, setDetail] = useState<ServiceCore | null>(null);
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState<ServiceStatus>("inactive");
 
@@ -28,7 +37,7 @@ export default function ServiceDetails({
     setLoading(true);
     setError(null);
 
-    const { svc } = findServiceByIds(catagoryid, serviceid);
+    const { service: svc } = findService(catagoryid as CategoryId, serviceid);
 
     if (!svc) {
       setError("Not found");
@@ -38,17 +47,7 @@ export default function ServiceDetails({
 
     setStatus(svc.active ? "active" : "inactive");
 
-    setDetail({
-      service: svc.service,
-      priceFrom: svc.priceFrom,
-      priceTo: svc.priceTo,
-      duration: svc.duration,
-      description: svc.description,
-      addOns: svc.addOns,
-      requiresConsult: svc.requiresConsult,
-      levelPricing: svc.levelPricing,
-      active: svc.active,
-    });
+    setDetail(svc);
 
     setStatus(svc.active ? "active" : "inactive");
     setLoading(false);
@@ -79,7 +78,7 @@ export default function ServiceDetails({
         : "—";
 
     return [
-      { label: "Service", data: detail.service },
+      { label: "Service", data: detail.name },
       { label: "Duration", data: `${detail.duration} min` },
       { label: "Price Range", data: price },
       {
@@ -91,7 +90,7 @@ export default function ServiceDetails({
         label: "Level Pricing",
         data: detail.levelPricing?.length ? (
           <ul className="list-disc pl-5">
-            {detail.levelPricing.map((lp: any) => (
+            {detail.levelPricing.map((lp: LevelPrice) => (
               <li key={lp.level}>
                 {lp.level}: {formatMoney(lp.price)}
               </li>
@@ -105,7 +104,7 @@ export default function ServiceDetails({
         label: "Add-ons",
         data: detail.addOns?.length ? (
           <ul className="list-disc pl-5">
-            {detail.addOns.map((a: any) => (
+            {detail.addOns.map((a: AddOn) => (
               <li key={a.name}>
                 {a.name} ({formatMoney(a.price)}
                 {a.duration ? `, ${a.duration} min` : ""})

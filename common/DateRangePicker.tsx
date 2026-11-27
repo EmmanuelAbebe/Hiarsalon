@@ -1,8 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { BsXCircle } from "react-icons/bs";
-import { FaXbox } from "react-icons/fa";
 
 type DateRange = {
   start: string; // YYYY-MM-DD
@@ -39,13 +37,13 @@ export function NativeDateRangePicker({
   const { start, end } = value;
 
   const setStart = (nextStart: string) => {
-    let next = { start: nextStart, end };
+    const next = { start: nextStart, end };
     if (nextStart && end && nextStart > end) next.end = "";
     onChange(next);
   };
 
   const setEnd = (nextEnd: string) => {
-    let next = { start, end: nextEnd };
+    const next = { start, end: nextEnd };
     if (start && nextEnd && nextEnd < start) next.start = "";
     onChange(next);
   };

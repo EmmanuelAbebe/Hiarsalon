@@ -40,7 +40,7 @@ export default function Header() {
           <Logo width={40} height={40} />
           {isHomePage && (
             <p className="font-corinthia text-3xl leading-none tracking-wide text-foreground">
-              Marta's&nbsp;Salon
+              Marta&apos;s&nbsp;Salon
             </p>
           )}
         </Link>

@@ -156,7 +156,7 @@ export default function Review({
   // Map ids -> SelectedService entries expected by ServiceDetailsSection
   // (Add-ons/levels live in step 1 later; for now just ids.)
   const selectedServices: SelectedService[] = useMemo(
-    () => booking.services.map((serviceId: any) => ({ serviceId })),
+    () => booking.services.map((serviceId) => ({ serviceId })),
     [booking.services]
   );
 
